@@ -1,0 +1,22 @@
+{
+  "catalogue_rows": 9,
+  "sku": {
+    "id": "a0a4f044-b040-410d-8ead-4de0446aec7e",
+    "name": "Nerd leg",
+    "price": 7.99
+  },
+  "workers": 8,
+  "attempted_checkouts": 40,
+  "successful_checkouts": 40,
+  "failed_checkouts": 0,
+  "elapsed_s": 2.588,
+  "successful_checkouts_per_s": 15.458,
+  "p50_ms": 451.5,
+  "p95_ms": 703.7,
+  "errors": [],
+  "storage_and_shipping": {
+    "mongo_carts": 40,
+    "mongo_orders": 40,
+    "queue_acknowledgements": 40
+  }
+}

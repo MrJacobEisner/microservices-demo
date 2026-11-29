@@ -1,0 +1,29 @@
+# Use with docker-compose.yml and a separate Compose project.
+services:
+  edge-router:
+    ports: !override
+      - "127.0.0.1:${SOCK_SHOP_PORT:-18080}:80"
+    environment:
+      NO_PROXY: front-end,localhost,127.0.0.1
+      no_proxy: front-end,localhost,127.0.0.1
+  front-end:
+    image: ${FRONT_END_IMAGE:-local/sockshop-front-end:modern}
+    environment:
+      NO_PROXY: localhost,127.0.0.1,catalogue,user,orders,carts,payment,shipping
+      no_proxy: localhost,127.0.0.1,catalogue,user,orders,carts,payment,shipping
+  carts:
+    image: ${CARTS_IMAGE:-local/sockshop-carts:rust}
+    environment: !reset []
+  orders:
+    image: ${ORDERS_IMAGE:-local/sockshop-orders:rust}
+    environment: !reset []
+  shipping:
+    image: ${SHIPPING_IMAGE:-local/sockshop-shipping:rust}
+    environment: !reset []
+  queue-master:
+    image: ${QUEUE_MASTER_IMAGE:-local/sockshop-queue-master:rust}
+    volumes: !reset []
+  carts-db:
+    image: ${CARTS_DB_IMAGE:-mongo:7.0}
+  orders-db:
+    image: ${ORDERS_DB_IMAGE:-mongo:7.0}

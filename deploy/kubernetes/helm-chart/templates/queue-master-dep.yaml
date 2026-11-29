@@ -27,8 +27,8 @@ spec:
          - name: ZIPKIN
            value: {{ .Values.zipkin.url }}
          {{- end }}
-         - name: JAVA_OPTS
-           value: {{ .Values.java.options }}
+         - name: PORT
+           value: "80"
         resources:
 {{ toYaml .Values.queuemaster.resources | indent 10 }}
         ports:

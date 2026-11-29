@@ -22,18 +22,13 @@ spec:
       containers:
       - name: shipping
         image: {{if .Values.global.registry}}{{ .Values.global.registry }}/{{end}}{{ .Values.shipping.image.repo }}:{{ .Values.shipping.image.tag }}
-        command:
-        - /usr/local/bin/java.sh
-        - -jar
-        - ./app.jar
-        - --port={{ .Values.shipping.containerPort }}
         env:
         {{- if .Values.zipkin.enabled }}
          - name: ZIPKIN
            value: {{ .Values.zipkin.urlj }}
         {{- end }}
-         - name: JAVA_OPTS
-           value: {{ .Values.java.options }}
+         - name: PORT
+           value: "{{ .Values.shipping.containerPort }}"
         resources:
 {{ toYaml .Values.shipping.resources | indent 10 }}
         ports:

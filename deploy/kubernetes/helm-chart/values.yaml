@@ -4,9 +4,6 @@
 global:
     registry: ''
 
-java:
-    options: -Xms64m -Xmx128m -XX:PermSize=32m -XX:MaxPermSize=64m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom
-
 istio:
     enabled: false
 
@@ -35,7 +32,7 @@ cartsdb:
 carts:
     image:
         repo: weaveworksdemos/carts
-        tag: 0.4.8
+        tag: 0.5.0
     containerPort: 80
     resources:
         limits:
@@ -74,7 +71,7 @@ frontend:
     replicas: 1
     image:
         repo: weaveworksdemos/front-end
-        tag: 0.3.12
+        tag: 0.4.0
     resources:
         limits:
             cpu: 300m
@@ -115,7 +112,7 @@ ordersdb:
 orders:
     image:
         repo: weaveworksdemos/orders
-        tag: 0.4.7
+        tag: 0.5.0
     containerPort: 80
     resources:
         limits:
@@ -142,7 +139,7 @@ payment:
 queuemaster:
     image:
         repo: weaveworksdemos/queue-master
-        tag: 0.3.1
+        tag: 0.5.0
     resources:
         limits:
             cpu: 300m
@@ -181,7 +178,7 @@ sessiondb:
 shipping:
     image:
         repo: weaveworksdemos/shipping
-        tag: 0.4.8
+        tag: 0.5.0
     containerPort: 80
     resources:
         limits:

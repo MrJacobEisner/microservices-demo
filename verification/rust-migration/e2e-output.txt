@@ -1,0 +1,33 @@
+## health
+carts: {"health":[{"service":"carts","status":"OK","date":"2026-11-29T01:12:00.037Z"},{"service":"carts-db","status":"OK","date":"2026-11-29T01:12:00.037Z"}]}
+orders: {"health":[{"service":"orders","status":"OK","date":"2026-11-29T01:12:00.385Z"},{"service":"orders-db","status":"OK","date":"2026-11-29T01:12:00.385Z"}]}
+shipping: {"health":[{"service":"shipping-rabbitmq","status":"OK","date":"2026-11-29T01:12:00.745Z"},{"service":"shipping","status":"OK","date":"2026-11-29T01:12:00.745Z"}]}
+queue-master: {"health":[{"service":"queue-master","status":"OK","date":"2026-11-29T01:12:01.098Z"},{"service":"queue-master-rabbitmq","status":"OK","date":"2026-11-29T01:12:01.098Z"}]}
+
+## catalogue (real seeded data)
+  Holy 99.99 03fef6ac-1896-4ce8-bd69-b798f85c6e0b
+  Colourful 18 3395a43e-2d88-40de-b95f-e00e1502085b
+  SuperSport XL 15 510a0d7e-8e83-4193-b483-e27e09ddc34d
+
+## login as seeded user 'user'
+HTTP 200
+## empty cart
+HTTP 202
+## add 2x Colourful (3395a43e-2d88-40de-b95f-e00e1502085b) to cart
+HTTP 201
+HTTP 201
+## cart contents
+[{"id":"6b0b7be16f021bb8d9e65348","itemId":"3395a43e-2d88-40de-b95f-e00e1502085b","quantity":2,"unitPrice":18.0}]
+## place order
+{"id":"6b0b7be10fada7100cec7451","customerId":"57a98d98e4b00679b4a830b2","customer":{"id":null,"firstName":"User","lastName":"Name","username":"user","addresses":[],"cards":[]},"address":{"id":null,"number":"246","street":"Whitelees Road","city":"Glasgow","postcode":"G67 3DL","country":"United Kingdom"},"card":{"id":null,"longNum":"5544154011345918","expires":"08/19","ccv":"958"},"items":[{"id":"6b0b7be16f021bb8d9e65348","itemId":"3395a43e-2d88-40de-b95f-e00e1502085b","quantity":2,"unitPrice":18}],"shipment":{"id":"0bdf313d-fb01-426c-b5fe-9621b39fe37e","name":"57a98d98e4b00679b4a830b2"},"date"
+## order history
+  orders for this user: 488
+  latest: http://orders/orders/6b0b7be10fada7100cec7451 2026-11-29T01:12:01.446+0000 total= 40.989998 items= 1
+## cart after order
+[{"id":"6b0b7be16f021bb8d9e65348","itemId":"3395a43e-2d88-40de-b95f-e00e1502085b","quantity":2,"unitPrice":18.0}]
+## queue-master received:
+2026-11-29T01:11:27.703029Z  INFO queue_master::consumer: Received shipment task: 57a98d98e4b00679b4a830b2 shipment_id="bd0be7ef-7e83-445c-8a89-338e648a90ac" shipment_name="57a98d98e4b00679b4a830b2"
+2026-11-29T01:11:27.721412Z  INFO queue_master::consumer: Received shipment task: 57a98d98e4b00679b4a830b2 shipment_id="bac8470a-6da3-4a07-8331-2ba353910f8e" shipment_name="57a98d98e4b00679b4a830b2"
+2026-11-29T01:12:01.447221Z  INFO queue_master::consumer: Received shipment task: 57a98d98e4b00679b4a830b2 shipment_id="0bdf313d-fb01-426c-b5fe-9621b39fe37e" shipment_name="57a98d98e4b00679b4a830b2"
+## orders-db document count:
+488

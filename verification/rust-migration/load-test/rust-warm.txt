@@ -1,0 +1,62 @@
+Locust file: /config/locustfile.py
+Will run /config/locustfile.py against edge-router. Spawning 10 clients and 2000 total requests.
+[2026-11-29 01:11:21,652] 775b17dba313/INFO/locust.main: Starting Locust 0.7.5
+[2026-11-29 01:11:21,652] 775b17dba313/INFO/locust.runners: Hatching and swarming 10 clients at the rate 5 clients/s...
+[2026-11-29 01:11:23,666] 775b17dba313/INFO/locust.runners: All locusts hatched: Web: 10
+[2026-11-29 01:11:23,666] 775b17dba313/INFO/locust.runners: Resetting stats
+
+[2026-11-29 01:11:27,857] 775b17dba313/INFO/locust.runners: All locusts dead
+
+[2026-11-29 01:11:27,858] 775b17dba313/INFO/locust.main: Shutting down (exit code 1), bye.
+ Name                                                          # reqs      # fails     Avg     Min     Max  |  Median   req/s
+--------------------------------------------------------------------------------------------------------------------------------------------
+ GET /                                                            221     0(0.00%)       6       2      26  |       6   36.00
+ GET /basket.html                                                 223     0(0.00%)       6       2      19  |       6   36.50
+ DELETE /cart                                                     223     0(0.00%)       9       3      41  |       8   36.50
+ POST /cart                                                       223     1(0.45%)      13       5      28  |      12   36.50
+ GET /catalogue                                                   221     0(0.00%)       9       4      24  |       8   35.50
+ GET /category.html                                               222     0(0.00%)       7       2      37  |       6   35.50
+ GET /detail.html?id=03fef6ac-1896-4ce8-bd69-b798f85c6e0b          23     0(0.00%)       7       3      13  |       7    2.00
+ GET /detail.html?id=3395a43e-2d88-40de-b95f-e00e1502085b          34     0(0.00%)       7       2      21  |       6    8.00
+ GET /detail.html?id=510a0d7e-8e83-4193-b483-e27e09ddc34d          13     0(0.00%)       7       2      17  |       7    1.50
+ GET /detail.html?id=808a2de1-1aaa-4c25-a9b9-6612e8f29a38          26     0(0.00%)       5       2      12  |       5    4.50
+ GET /detail.html?id=819e1fbf-8b7e-4f6d-811f-693534916a8b          25     0(0.00%)       6       3      16  |       5    3.50
+ GET /detail.html?id=837ab141-399e-4c1f-9abc-bace40296bac          26     0(0.00%)       6       3      16  |       6    4.00
+ GET /detail.html?id=a0a4f044-b040-410d-8ead-4de0446aec7e          23     0(0.00%)       7       3      15  |       7    5.00
+ GET /detail.html?id=d3588630-ad8e-49df-bbd7-3167f7efb246          21     0(0.00%)       6       3      18  |       5    3.00
+ GET /detail.html?id=zzz4f044-b040-410d-8ead-4de0446aec7e          30     0(0.00%)       6       3      13  |       6    4.00
+ GET /login                                                       223     0(0.00%)      57      11      77  |      57   35.50
+ POST /orders                                                     184   38(17.12%)      64      24      82  |      64   33.00
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Total                                                           1961    39(1.99%)                                     320.50
+
+Percentage of the requests completed within given times
+ Name                                                           # reqs    50%    66%    75%    80%    90%    95%    98%    99%   100%
+--------------------------------------------------------------------------------------------------------------------------------------------
+ GET /                                                             221      6      7      8      9     10     13     14     22     26
+ GET /basket.html                                                  223      6      7      8      9     10     11     15     15     19
+ DELETE /cart                                                      223      8     10     11     12     15     16     19     20     41
+ POST /cart                                                        223     12     15     16     17     19     20     24     26     28
+ GET /catalogue                                                    221      8     10     11     12     13     14     18     19     24
+ GET /category.html                                                222      6      7      8      9     11     13     17     30     37
+ GET /detail.html?id=03fef6ac-1896-4ce8-bd69-b798f85c6e0b           23      7      9     10     11     12     12     13     13     13
+ GET /detail.html?id=3395a43e-2d88-40de-b95f-e00e1502085b           34      6      8      8     10     13     20     21     21     21
+ GET /detail.html?id=510a0d7e-8e83-4193-b483-e27e09ddc34d           13      7      8      9     10     12     17     17     17     17
+ GET /detail.html?id=808a2de1-1aaa-4c25-a9b9-6612e8f29a38           26      5      6      7      7     10     10     12     12     12
+ GET /detail.html?id=819e1fbf-8b7e-4f6d-811f-693534916a8b           25      5      7      8      9     11     16     16     16     16
+ GET /detail.html?id=837ab141-399e-4c1f-9abc-bace40296bac           26      6      7      8      9     11     13     16     16     16
+ GET /detail.html?id=a0a4f044-b040-410d-8ead-4de0446aec7e           23      7      8      8      9      9     13     15     15     15
+ GET /detail.html?id=d3588630-ad8e-49df-bbd7-3167f7efb246           21      5      6      7      9     13     18     18     18     18
+ GET /detail.html?id=zzz4f044-b040-410d-8ead-4de0446aec7e           30      6      7      8      8     11     12     13     13     13
+ GET /login                                                        223     57     59     60     61     64     66     68     69     77
+ POST /orders                                                      184     64     67     69     69     72     75     77     82     82
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Error report
+ # occurences       Error                                                                                               
+--------------------------------------------------------------------------------------------------------------------------------------------
+ 43                 POST /orders: "HTTPError(u'406 Client Error: Not Acceptable for url: http://edge-router/orders',)"  
+ 2                  POST /cart: "HTTPError(u'500 Server Error: Internal Server Error for url: http://edge-router/cart',)"
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+done

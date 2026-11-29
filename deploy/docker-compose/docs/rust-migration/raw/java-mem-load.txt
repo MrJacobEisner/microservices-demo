@@ -1,0 +1,4 @@
+sockshop-carts-1 321.9MiB / 11.7GiB 39.81%
+sockshop-orders-1 332.2MiB / 11.7GiB 34.11%
+sockshop-shipping-1 301.6MiB / 11.7GiB 9.59%
+sockshop-queue-master-1 317.3MiB / 11.7GiB 1.09%

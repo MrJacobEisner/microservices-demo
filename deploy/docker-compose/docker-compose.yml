@@ -44,7 +44,8 @@ services:
       - MYSQL_ALLOW_EMPTY_PASSWORD=true
       - MYSQL_DATABASE=socksdb
   carts:
-    image: weaveworksdemos/carts:0.4.8
+    image: sockshop/carts:rust
+    build: ${SOCKSHOP_SRC:-../../..}/carts
     hostname: carts
     restart: always
     cap_drop:
@@ -54,10 +55,8 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   carts-db:
-    image: mongo:3.4
+    image: mongo:4.4
     hostname: carts-db
     restart: always
     cap_drop:
@@ -70,7 +69,8 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid
   orders:
-    image: weaveworksdemos/orders:0.4.7
+    image: sockshop/orders:rust
+    build: ${SOCKSHOP_SRC:-../../..}/orders
     hostname: orders
     restart: always
     cap_drop:
@@ -80,10 +80,8 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   orders-db:
-    image: mongo:3.4
+    image: mongo:4.4
     hostname: orders-db
     restart: always
     cap_drop:
@@ -96,7 +94,8 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid
   shipping:
-    image: weaveworksdemos/shipping:0.4.8
+    image: sockshop/shipping:rust
+    build: ${SOCKSHOP_SRC:-../../..}/shipping
     hostname: shipping
     restart: always
     cap_drop:
@@ -106,13 +105,10 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   queue-master:
-    image: weaveworksdemos/queue-master:0.3.1
+    image: sockshop/queue-master:rust
+    build: ${SOCKSHOP_SRC:-../../..}/queue-master
     hostname: queue-master
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
     restart: always
     cap_drop:
       - all

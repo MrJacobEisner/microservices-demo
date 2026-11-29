@@ -1,8 +1,8 @@
-version: '2'
-
 services:
   front-end:
-    image: weaveworksdemos/front-end:0.3.12
+    image: ${SOCKSHOP_IMAGE_PREFIX:-sockshop-rs}/front-end:${SOCKSHOP_TAG:-dev}
+    build:
+      context: ${SOCKSHOP_SRC:-../../..}/front-end
     hostname: front-end
     restart: always
     cap_drop:
@@ -44,7 +44,9 @@ services:
       - MYSQL_ALLOW_EMPTY_PASSWORD=true
       - MYSQL_DATABASE=socksdb
   carts:
-    image: weaveworksdemos/carts:0.4.8
+    image: ${SOCKSHOP_IMAGE_PREFIX:-sockshop-rs}/carts:${SOCKSHOP_TAG:-dev}
+    build:
+      context: ${SOCKSHOP_SRC:-../../..}/carts
     hostname: carts
     restart: always
     cap_drop:
@@ -54,8 +56,6 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   carts-db:
     image: mongo:3.4
     hostname: carts-db
@@ -70,7 +70,9 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid
   orders:
-    image: weaveworksdemos/orders:0.4.7
+    image: ${SOCKSHOP_IMAGE_PREFIX:-sockshop-rs}/orders:${SOCKSHOP_TAG:-dev}
+    build:
+      context: ${SOCKSHOP_SRC:-../../..}/orders
     hostname: orders
     restart: always
     cap_drop:
@@ -80,8 +82,6 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   orders-db:
     image: mongo:3.4
     hostname: orders-db
@@ -96,7 +96,9 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid
   shipping:
-    image: weaveworksdemos/shipping:0.4.8
+    image: ${SOCKSHOP_IMAGE_PREFIX:-sockshop-rs}/shipping:${SOCKSHOP_TAG:-dev}
+    build:
+      context: ${SOCKSHOP_SRC:-../../..}/shipping
     hostname: shipping
     restart: always
     cap_drop:
@@ -106,13 +108,15 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid
-    environment:
-      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
   queue-master:
-    image: weaveworksdemos/queue-master:0.3.1
+    image: ${SOCKSHOP_IMAGE_PREFIX:-sockshop-rs}/queue-master:${SOCKSHOP_TAG:-dev}
+    build:
+      context: ${SOCKSHOP_SRC:-../../..}/queue-master
     hostname: queue-master
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - SPAWN_WORKERS=false
     restart: always
     cap_drop:
       - all

@@ -1,0 +1,24 @@
+# Builds the redesigned front-end and the Rust carts/orders/shipping/queue-master
+# services from sibling checkouts (../../../<repo>) instead of the published Java images.
+# Usage (from repo root, with the service repos cloned next to microservices-demo):
+#   docker compose -f deploy/docker-compose/docker-compose.yml \
+#     -f deploy/docker-compose/docker-compose.local-build.yml up -d --build
+services:
+  front-end:
+    image: sockshop/front-end:local
+    build: ../../../front-end
+  carts:
+    image: sockshop/carts-rs:local
+    build: ../../../carts
+    environment: !override []
+  orders:
+    image: sockshop/orders-rs:local
+    build: ../../../orders
+    environment: !override []
+  shipping:
+    image: sockshop/shipping-rs:local
+    build: ../../../shipping
+    environment: !override []
+  queue-master:
+    image: sockshop/queue-master-rs:local
+    build: ../../../queue-master

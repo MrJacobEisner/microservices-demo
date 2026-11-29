@@ -29,3 +29,16 @@ Use [Weave Scope](http://weave.works/products/weave-scope/) or [Weave Cloud](htt
 ![Sock Shop in Weave Scope](https://github.com/microservices-demo/microservices-demo.github.io/raw/master/assets/sockshop-scope.png)
 
 ## 
+
+## Running with the Rust services and redesigned front-end
+
+`deploy/docker-compose/docker-compose.local-build.yml` builds the redesigned `front-end` and the Rust
+`carts`, `orders`, `shipping` and `queue-master` services from sibling checkouts
+(`../front-end`, `../carts`, ... next to this repo) in place of the published Java images:
+
+```
+docker compose -f deploy/docker-compose/docker-compose.yml \
+  -f deploy/docker-compose/docker-compose.local-build.yml up -d --build
+deploy/docker-compose/e2e.sh   # login -> add to cart -> checkout -> list orders (HOST=http://localhost)
+docker run --rm --network docker-compose_default weaveworksdemos/load-test:0.1.1 -h edge-router -c 10 -r 3000
+```

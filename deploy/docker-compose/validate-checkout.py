@@ -59,7 +59,9 @@ def checkout(base, sku):
         for entry in history
     ):
         raise RuntimeError("Purchased catalogue SKU missing from order history")
-    if not order["shipment"]["id"] or order["total"] < sku["price"]:
+    if not order["shipment"]["id"] or not math.isclose(
+        order["total"], sku["price"] + 4.99, abs_tol=0.01
+    ):
         raise RuntimeError("Checkout returned an incomplete order")
     return (time.monotonic() - started) * 1000, {
         "customer_id": customer["id"], "shipment_id": order["shipment"]["id"]
@@ -80,7 +82,7 @@ def verify_storage(project, sku, receipts):
             f"{json.dumps(predicate)})"
         )
         result = subprocess.check_output(
-            compose + ["exec", "-T", service, "mongosh", "--quiet", "--eval", script],
+            compose + ["exec", "-T", "-e", "HOME=/tmp", service, "mongosh", "--quiet", "--eval", script],
             text=True,
         )
         return int(result.strip())
@@ -91,18 +93,22 @@ def verify_storage(project, sku, receipts):
         raise RuntimeError("Checkout sessions did not produce unique customers and shipments")
     carts = query("carts-db", "cart", {"customerId": {"$in": customers}})
     orders = query("orders-db", "customerOrder", {
-        "customerId": {"$in": customers},
-        "$or": [{"shipment._id": {"$in": shipments}}, {"shipment.id": {"$in": shipments}}],
         "items.itemId": sku["id"],
+        "$or": [
+            {"customerId": customer, "shipment._id": shipment}
+            for customer, shipment in zip(customers, shipments)
+        ],
     })
     deadline = time.monotonic() + 20
     while True:
         queue_logs = subprocess.check_output(
             compose + ["logs", "--no-color", "queue-master"], text=True
         )
+        acknowledgement_lines = [
+            line for line in queue_logs.splitlines() if "Acknowledged shipment task" in line
+        ]
         acknowledged = sum(
-            any(shipment in line for line in queue_logs.splitlines()
-                if "Acknowledged shipment task" in line)
+            any(shipment in line for line in acknowledgement_lines)
             for shipment in shipments
         )
         if acknowledged == len(shipments) or time.monotonic() >= deadline:

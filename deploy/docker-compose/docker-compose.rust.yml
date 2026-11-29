@@ -1,0 +1,63 @@
+# Override for Rust-migrated Java services + Mongo 4.4+.
+# Use with the base compose file from this directory:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.rust.yml up -d --build
+#
+# Build contexts assume sibling checkouts under ../../../ (i.e. /agent/repos/*).
+
+version: '2'
+
+services:
+  front-end:
+    image: weaveworksdemos/front-end:rust-stack
+    build:
+      context: ../../../front-end
+      dockerfile: Dockerfile
+
+  carts:
+    image: weaveworksdemos/carts:rust
+    build:
+      context: ../../../carts
+      dockerfile: Dockerfile
+    environment:
+      - db=carts-db
+      - port=80
+      # JAVA_OPTS retained for drop-in parity; ignored by the Rust binary.
+      - JAVA_OPTS=-Xms64m -Xmx128m
+
+  carts-db:
+    # Rust mongodb driver requires wire protocol from MongoDB 4.2+.
+    image: mongo:4.4
+
+  orders:
+    image: weaveworksdemos/orders:rust
+    build:
+      context: ../../../orders
+      dockerfile: Dockerfile
+    environment:
+      - db=orders-db
+      - port=80
+      - JAVA_OPTS=-Xms64m -Xmx128m
+
+  orders-db:
+    image: mongo:4.4
+
+  shipping:
+    image: weaveworksdemos/shipping:rust
+    build:
+      context: ../../../shipping
+      dockerfile: docker/shipping/Dockerfile
+    environment:
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - port=80
+      - JAVA_OPTS=-Xms64m -Xmx128m
+
+  queue-master:
+    image: weaveworksdemos/queue-master:rust
+    build:
+      context: ../../../queue-master
+      dockerfile: Dockerfile
+    environment:
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - port=80
+      - JAVA_OPTS=-Xms64m -Xmx128m
